@@ -2,7 +2,7 @@
 namespace apbd_s34366_cw6.Controllers;
 
 [ApiController]
-[Route("api/[Controller]")]
+[Route("apbd-cw6/[Controller]")]
 public class ReservationsController : ControllerBase
 {
     private readonly DataStorage _storage;
