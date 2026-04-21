@@ -31,5 +31,25 @@ public class ReservationsController : ControllerBase
         _storage.Reservations.Add(reservation);
         return CreatedAtAction(nameof(GetReservations), new { id = reservation.Id }, reservation);
     }
+    
+    [HttpPut("{id}")]
+    public IActionResult UpdateReservation(int id, Reservation updatedRes)
+    {
+        var res = _storage.Reservations.FirstOrDefault(r => r.Id == id);
+        if (res == null) 
+            return NotFound();
 
+        if (updatedRes.EndTime <= updatedRes.StartTime) 
+            return BadRequest("EndTime must be greater than StartTime.");
+
+        res.RoomId = updatedRes.RoomId;
+        res.OrganizerName = updatedRes.OrganizerName;
+        res.Topic = updatedRes.Topic;
+        res.Date = updatedRes.Date;
+        res.StartTime = updatedRes.StartTime;
+        res.EndTime = updatedRes.EndTime;
+        res.Status = updatedRes.Status;
+
+        return NoContent();
+    }
 }

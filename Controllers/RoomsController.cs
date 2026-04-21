@@ -28,4 +28,20 @@ public class RoomsController : ControllerBase
         _storage.Rooms.Add(room);
         return CreatedAtAction(nameof(GetRooms), new { id = room.Id }, room);
     }
+
+    [HttpPut("{id}")]
+    public IActionResult UpdateRoom(int id, Room updatedRoom)
+    {
+        var room = _storage.Rooms.FirstOrDefault(r => r.Id == id);
+        if (room == null) return NotFound();
+        
+        room.Name = updatedRoom.Name;
+        room.BuildingCode = updatedRoom.BuildingCode;
+        room.Floor = updatedRoom.Floor;
+        room.Capacity = updatedRoom.Capacity;
+        room.HasProjector = updatedRoom.HasProjector;
+        room.IsActive = updatedRoom.IsActive;
+
+        return NoContent();
+    }
 }
