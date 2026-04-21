@@ -2,5 +2,7 @@
 
 public enum ReservationStatus
 {
-    
+    Planned,
+    Cancelled,
+    Confirmed,
 }

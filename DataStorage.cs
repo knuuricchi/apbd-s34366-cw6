@@ -2,7 +2,7 @@
 
 using Models;
 
-public class DataStore {
+public class DataStorage {
     public List<Room> Rooms { get; set; } = new() {
         new Room { Id = 2, Name = "Lab67", BuildingCode = "A", Floor = 1, Capacity = 15, HasProjector = false, IsActive = true },
         new Room { Id = 3, Name = "Audytorium", BuildingCode = "B", Floor = 0, Capacity = 100, HasProjector = true, IsActive = true },
