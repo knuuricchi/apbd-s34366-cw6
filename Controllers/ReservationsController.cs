@@ -52,4 +52,15 @@ public class ReservationsController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpDelete("{id}")]
+    public IActionResult DeleteReservation(int id)
+    {
+        var reservation = _storage.Reservations.FirstOrDefault(r => r.Id == id);
+        if (reservation == null)  
+            return NotFound();
+        _storage.Reservations.Remove(reservation);
+        
+        return NoContent();
+    }
 }

@@ -44,4 +44,16 @@ public class RoomsController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpDelete("{id}")]
+    public IActionResult DeleteRoom(int id)
+    {
+        var room = _storage.Rooms.FirstOrDefault(r => r.Id == id);
+        if (room == null) 
+            return NotFound();
+        
+        _storage.Rooms.Remove(room);
+        
+        return NoContent();
+    }
 }
