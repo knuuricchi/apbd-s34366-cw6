@@ -1,9 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using apbd_s34366_cw6.Models;
+using Microsoft.AspNetCore.Mvc;
 
 namespace apbd_s34366_cw6.Controllers;
 
 [ApiController]
-[Route("apbd-cw6/[Controller]")]
+[Route("api/[Controller]")]
 
 public class RoomsController : ControllerBase
 {
@@ -18,5 +19,13 @@ public class RoomsController : ControllerBase
     public IActionResult GetRooms()
     {
         return Ok(_storage.Rooms);
+    }
+
+    [HttpPost]
+    public IActionResult CreateRoom(Room room)
+    {
+        room.Id = _storage.Rooms.Count > 0 ? _storage.Rooms.Max(r => r.Id) + 1 : 1;
+        _storage.Rooms.Add(room);
+        return CreatedAtAction(nameof(GetRooms), new { id = room.Id }, room);
     }
 }
